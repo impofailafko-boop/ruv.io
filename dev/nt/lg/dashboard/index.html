@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logistics Management System - Dashboard</title>
+
+    <!-- Leaflet for maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+            </svg>
+            <span class="brand-text">Logistics Pro</span>
+        </div>
+        <div class="nav-stats">
+            <div class="stat-item">
+                <span class="stat-label">Today's Deliveries</span>
+                <span class="stat-value" id="todayDeliveries">24</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Active Routes</span>
+                <span class="stat-value" id="activeRoutes">3</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Cost Savings</span>
+                <span class="stat-value stat-success">$142.50</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Summary Cards -->
+        <div class="summary-grid">
+            <div class="card card-primary">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <div class="card-label">Optimized Distance</div>
+                    <div class="card-value">7.51 km</div>
+                    <div class="card-change positive">↓ 18% vs manual</div>
+                </div>
+            </div>
+
+            <div class="card card-success">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <div class="card-label">Time Saved</div>
+                    <div class="card-value">1.2 hrs</div>
+                    <div class="card-change positive">$18 value</div>
+                </div>
+            </div>
+
+            <div class="card card-warning">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <div class="card-label">Low Stock Items</div>
+                    <div class="card-value">2</div>
+                    <div class="card-change warning">Action needed</div>
+                </div>
+            </div>
+
+            <div class="card card-info">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <div class="card-label">Daily Costs</div>
+                    <div class="card-value">$89.04</div>
+                    <div class="card-change positive">↓ $32 saved</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Content -->
+        <div class="dashboard-grid">
+            <!-- Route Map -->
+            <div class="card map-card">
+                <div class="card-header">
+                    <h2>📍 Optimized Delivery Routes</h2>
+                    <div class="card-actions">
+                        <button class="btn btn-sm" onclick="recalculateRoute()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            Recalculate
+                        </button>
+                        <button class="btn btn-sm btn-primary" onclick="exportRoute()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                            Export
+                        </button>
+                    </div>
+                </div>
+                <div id="map" class="map-container"></div>
+                <div class="route-info">
+                    <div class="route-stat">
+                        <span class="label">Waypoints:</span>
+                        <span class="value">4 stops</span>
+                    </div>
+                    <div class="route-stat">
+                        <span class="label">Est. Time:</span>
+                        <span class="value">7.8 min</span>
+                    </div>
+                    <div class="route-stat">
+                        <span class="label">Total Distance:</span>
+                        <span class="value">7.51 km</span>
+                    </div>
+                    <div class="route-stat">
+                        <span class="label">Est. Cost:</span>
+                        <span class="value">$3.75</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inventory Status -->
+            <div class="card inventory-card">
+                <div class="card-header">
+                    <h2>📦 Inventory Status</h2>
+                    <div class="card-actions">
+                        <button class="btn btn-sm" onclick="refreshInventory()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+                <div class="inventory-chart">
+                    <canvas id="inventoryChart"></canvas>
+                </div>
+                <div class="inventory-list">
+                    <div class="inventory-item alert-medium">
+                        <div class="item-icon">⚠️</div>
+                        <div class="item-info">
+                            <div class="item-name">Product A</div>
+                            <div class="item-stock">5 boxes remaining</div>
+                        </div>
+                        <div class="item-status">
+                            <span class="badge badge-warning">Low Stock</span>
+                        </div>
+                        <div class="item-action">
+                            <button class="btn btn-sm btn-primary" onclick="reorderItem('Product A')">Reorder</button>
+                        </div>
+                    </div>
+
+                    <div class="inventory-item alert-high">
+                        <div class="item-icon">🔴</div>
+                        <div class="item-info">
+                            <div class="item-name">Product C</div>
+                            <div class="item-stock">0 pallets remaining</div>
+                        </div>
+                        <div class="item-status">
+                            <span class="badge badge-danger">Out of Stock</span>
+                        </div>
+                        <div class="item-action">
+                            <button class="btn btn-sm btn-danger" onclick="reorderItem('Product C')">Urgent Reorder</button>
+                        </div>
+                    </div>
+
+                    <div class="inventory-item">
+                        <div class="item-icon">✅</div>
+                        <div class="item-info">
+                            <div class="item-name">Product B</div>
+                            <div class="item-stock">50 units remaining</div>
+                        </div>
+                        <div class="item-status">
+                            <span class="badge badge-success">In Stock</span>
+                        </div>
+                        <div class="item-action">
+                            <button class="btn btn-sm" disabled>OK</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cost Breakdown -->
+            <div class="card cost-card">
+                <div class="card-header">
+                    <h2>💰 Cost Breakdown</h2>
+                    <div class="card-actions">
+                        <select class="select-sm" onchange="updateCostPeriod(this.value)">
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="cost-chart">
+                    <canvas id="costChart"></canvas>
+                </div>
+                <div class="cost-table">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span class="cost-label">Base Cost</span>
+                                </td>
+                                <td class="text-right">$10.00</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="cost-label">Distance Cost</span>
+                                    <span class="cost-detail">5.31 km</span>
+                                </td>
+                                <td class="text-right">$2.66</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="cost-label">Weight Cost</span>
+                                    <span class="cost-detail">150 kg</span>
+                                </td>
+                                <td class="text-right">$15.00</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="cost-label">Volume Cost</span>
+                                    <span class="cost-detail">2.5 m³</span>
+                                </td>
+                                <td class="text-right">$0.13</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="cost-label">Additional Fees</span>
+                                    <span class="cost-detail">Fuel & handling</span>
+                                </td>
+                                <td class="text-right">$1.90</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td><strong>Total Cost</strong></td>
+                                <td class="text-right"><strong>$29.68</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="savings-banner">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                    </svg>
+                    <div>
+                        <div class="savings-label">Estimated Savings vs Manual Planning</div>
+                        <div class="savings-value">$5.40 (15%)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivery Timeline -->
+            <div class="card timeline-card">
+                <div class="card-header">
+                    <h2>🚚 Delivery Timeline</h2>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item completed">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Warehouse</div>
+                            <div class="timeline-time">8:00 AM - Departed</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item active">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Customer B</div>
+                            <div class="timeline-time">8:15 AM - En route</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Customer C</div>
+                            <div class="timeline-time">8:22 AM - Scheduled</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Customer A</div>
+                            <div class="timeline-time">8:30 AM - Scheduled</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="delivery-estimate">
+                    <div class="estimate-item">
+                        <span class="estimate-label">Estimated Completion:</span>
+                        <span class="estimate-value">8:35 AM</span>
+                    </div>
+                    <div class="estimate-item">
+                        <span class="estimate-label">Confidence:</span>
+                        <span class="estimate-value">
+                            <span class="confidence-bar">
+                                <span class="confidence-fill" style="width: 85%"></span>
+                            </span>
+                            85%
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="card metrics-card">
+                <div class="card-header">
+                    <h2>📊 Performance Metrics</h2>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric">
+                        <div class="metric-value">94%</div>
+                        <div class="metric-label">On-Time Delivery</div>
+                        <div class="metric-trend positive">↑ 8%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">4.8</div>
+                        <div class="metric-label">Avg. Rating</div>
+                        <div class="metric-trend positive">↑ 0.3</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">$2.35</div>
+                        <div class="metric-label">Cost per km</div>
+                        <div class="metric-trend positive">↓ $0.42</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">18%</div>
+                        <div class="metric-label">Route Efficiency</div>
+                        <div class="metric-trend positive">↑ 5%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <span>© 2025 Logistics Pro</span>
+                <span class="separator">•</span>
+                <span>Powered by @ruv.io/nt-logistics</span>
+            </div>
+            <div class="footer-section">
+                <a href="#" class="footer-link">Documentation</a>
+                <a href="#" class="footer-link">Support</a>
+                <a href="#" class="footer-link">API</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

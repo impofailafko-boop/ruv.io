@@ -1,0 +1,41 @@
+{
+  "name": "@ruv.io/nt-logistics",
+  "version": "0.1.0",
+  "description": "Logistics and supply chain optimization package for Neural Trader",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "logistics",
+    "supply-chain",
+    "optimization",
+    "neural-trader",
+    "route-optimization",
+    "inventory-management"
+  ],
+  "author": "rUv",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.0.0",
+    "jest": "^29.0.0",
+    "ts-jest": "^29.0.0",
+    "typescript": "^5.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ruvnet/ruv.io.git",
+    "directory": "dev/nt/lg"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ]
+}

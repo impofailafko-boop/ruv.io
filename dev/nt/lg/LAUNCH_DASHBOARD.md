@@ -41,7 +41,7 @@ npm run build
 node dashboard/server.js
 ```
 
-Then open: **http://localhost:3000**
+Then open: **http://localhost:4000**
 
 ### Step 3: Customize with Their Data (Best)
 

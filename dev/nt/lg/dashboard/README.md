@@ -63,7 +63,7 @@ cd dashboard
 node server.js
 ```
 
-Then open: **http://localhost:3000**
+Then open: **http://localhost:4000**
 
 ## 📱 Screenshots
 
@@ -156,7 +156,7 @@ Get optimized route
 ### POST /api/route
 Optimize custom route
 ```bash
-curl -X POST http://localhost:3000/api/route \
+curl -X POST http://localhost:4000/api/route \
   -H "Content-Type: application/json" \
   -d '{"waypoints": [...]}'
 ```
@@ -271,7 +271,7 @@ Just open `index.html` in a browser
 ```bash
 # Run server on company network
 node server.js
-# Access from any computer: http://YOUR-IP:3000
+# Access from any computer: http://YOUR-IP:4000
 ```
 
 ### Option 3: Cloud Deployment

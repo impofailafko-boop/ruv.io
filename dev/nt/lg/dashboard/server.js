@@ -11,7 +11,7 @@ const cors = require('cors');
 const { LogisticsManager } = require('../dist/logistics');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 4000;
 
 // Middleware
 app.use(cors());
@@ -256,7 +256,7 @@ app.listen(PORT, () => {
 ║                                                            ║
 ║   🚚 Logistics Management Dashboard                       ║
 ║                                                            ║
-║   Server running on: http://localhost:${PORT}               ║
+║   Server running on: http://localhost:${PORT}              ║
 ║                                                            ║
 ║   API Endpoints:                                          ║
 ║   • GET  /api/dashboard  - All dashboard data            ║

@@ -22,7 +22,7 @@ docker-compose logs -f
 docker-compose down
 ```
 
-The dashboard will be available at: **http://localhost:3000**
+The dashboard will be available at: **http://localhost:4000**
 
 ### Option 2: Using Docker Commands
 
@@ -33,7 +33,7 @@ docker build -t nt-logistics:latest .
 # Run the container
 docker run -d \
   --name logistics-dashboard \
-  -p 3000:3000 \
+  -p 4000:4000 \
   --restart unless-stopped \
   nt-logistics:latest
 
@@ -83,8 +83,8 @@ Or with docker run:
 ```bash
 docker run -d \
   -e NODE_ENV=production \
-  -e PORT=3000 \
-  -p 3000:3000 \
+  -e PORT=4000 \
+  -p 4000:4000 \
   nt-logistics:latest
 ```
 
@@ -93,15 +93,15 @@ docker run -d \
 Change the exposed port:
 
 ```bash
-# Run on port 8080 instead of 3000
-docker run -d -p 8080:3000 nt-logistics:latest
+# Run on port 8080 instead of 4000
+docker run -d -p 8080:4000 nt-logistics:latest
 ```
 
 Or in docker-compose.yml:
 
 ```yaml
 ports:
-  - "8080:3000"  # host:container
+  - "8080:4000"  # host:container
 ```
 
 ## 📊 Container Details
@@ -189,7 +189,7 @@ docker push yourusername/nt-logistics:latest
 
 # Pull and run on another server
 docker pull yourusername/nt-logistics:latest
-docker run -d -p 3000:3000 yourusername/nt-logistics:latest
+docker run -d -p 4000:4000 yourusername/nt-logistics:latest
 ```
 
 ### 2. AWS ECS / Fargate
@@ -384,7 +384,7 @@ volumes:
 docker-compose logs
 
 # Check if port is in use
-lsof -i :3000
+lsof -i :4000
 
 # Remove and recreate
 docker-compose down
@@ -398,11 +398,11 @@ docker-compose up -d
 docker inspect logistics-dashboard | grep Health -A 10
 
 # Test endpoint manually
-curl http://localhost:3000/api/dashboard
+curl http://localhost:4000/api/dashboard
 
 # Exec into container
 docker exec -it logistics-dashboard sh
-wget -O- http://localhost:3000/api/dashboard
+wget -O- http://localhost:4000/api/dashboard
 ```
 
 ### Out of Disk Space
@@ -427,17 +427,17 @@ services:
   logistics-1:
     build: .
     ports:
-      - "3001:3000"
+      - "3001:4000"
 
   logistics-2:
     build: .
     ports:
-      - "3002:3000"
+      - "3002:4000"
 
   logistics-3:
     build: .
     ports:
-      - "3003:3000"
+      - "3003:4000"
 
   nginx:
     image: nginx:alpine
@@ -525,9 +525,9 @@ docker-compose down -v
 docker system prune -a
 ```
 
-**Dashboard URL**: http://localhost:3000
+**Dashboard URL**: http://localhost:4000
 
-**API Endpoints**: http://localhost:3000/api/dashboard
+**API Endpoints**: http://localhost:4000/api/dashboard
 
 ---
 

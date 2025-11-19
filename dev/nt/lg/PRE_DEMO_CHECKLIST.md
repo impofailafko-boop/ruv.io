@@ -115,7 +115,7 @@ open index.html        # macOS
 ```bash
 cd /home/user/ruv.io/dev/nt/lg
 node dashboard/server.js
-# Open browser to: http://localhost:3000
+# Open browser to: http://localhost:4000
 ```
 
 **When to use**: Technical audience, showing API capabilities
@@ -128,7 +128,7 @@ node dashboard/server.js
 ```bash
 cd /home/user/ruv.io/dev/nt/lg
 docker-compose up -d
-# Open browser to: http://localhost:3000
+# Open browser to: http://localhost:4000
 
 # Stop after demo:
 docker-compose down
@@ -247,7 +247,7 @@ PAYBACK:        19 days
 - [ ] Test the dashboard once:
   ```bash
   node dashboard/server.js
-  # Open http://localhost:3000
+  # Open http://localhost:4000
   # Click around to make sure it works
   # Stop server: Ctrl+C
   ```
@@ -307,8 +307,8 @@ A: "I'll help you set it up. It's literally one command with Docker: `docker-com
 
 ### If Server Won't Start:
 ```bash
-# Check if port 3000 is in use
-lsof -i :3000
+# Check if port 4000 is in use
+lsof -i :4000
 
 # Kill any process using it
 kill -9 <PID>
@@ -432,7 +432,7 @@ npm run build && npx tsx examples/basic.ts
 # Start server for demo
 node dashboard/server.js
 
-# In browser, go to: http://localhost:3000
+# In browser, go to: http://localhost:4000
 ```
 
 ---

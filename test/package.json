@@ -1,0 +1,52 @@
+{
+  "name": "@ruv.io/tests",
+  "version": "1.0.0",
+  "description": "Test suite for Neural Trader and other ruv.io packages",
+  "private": true,
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:nt-core": "jest nt-core.test.ts",
+    "test:nt-portfolio": "jest nt-portfolio.test.ts",
+    "test:verbose": "jest --verbose"
+  },
+  "keywords": [
+    "neural-trader",
+    "trading",
+    "portfolio",
+    "testing",
+    "jest"
+  ],
+  "author": "rUv",
+  "license": "MIT",
+  "devDependencies": {
+    "@jest/globals": "^29.7.0",
+    "@types/jest": "^29.5.11",
+    "@types/node": "^20.10.6",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.1",
+    "typescript": "^5.3.3"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "roots": [
+      "."
+    ],
+    "testMatch": [
+      "**/*.test.ts"
+    ],
+    "collectCoverageFrom": [
+      "**/*.test.ts"
+    ],
+    "coverageDirectory": "coverage",
+    "coverageReporters": [
+      "text",
+      "lcov",
+      "html"
+    ],
+    "verbose": true,
+    "testTimeout": 10000
+  }
+}
